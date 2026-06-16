@@ -82,7 +82,10 @@ resource "aws_launch_template" "discriminat" {
   network_interfaces {
     associate_public_ip_address = false
     delete_on_termination       = true
-    security_groups             = [aws_security_group.discriminat.id]
+    security_groups = concat(
+      [aws_security_group.discriminat.id],
+      var.additional_security_group_ids,
+    )
   }
 
   monitoring {

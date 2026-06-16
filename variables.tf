@@ -147,3 +147,9 @@ variable "custom_deployment_id" {
   description = "Override the default Deployment ID for this deployment. This is a unique identifier for this deployment that may help with naming, labelling and associating other objects (such as External IPs, CloudWatch Log Group Names and Default Preferences) to only this set of DiscrimiNAT instances – separating from other, parallel deployments. A value of `%default` results in no override and will not suffix a `custom_deployment_id` to resource names, labels or tags."
   default     = "%default"
 }
+
+variable "additional_security_group_ids" {
+  type        = list(string)
+  default     = []
+  description = "A list of additional Security Group IDs to apply to the DiscrimiNAT launch template."
+}
